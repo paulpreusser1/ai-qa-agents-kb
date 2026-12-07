@@ -1,0 +1,4 @@
+# Append-only rows: concurrent appends from two clones must both survive.
+ledger.jsonl     merge=union
+lifecycle.jsonl  merge=union
+stats/*.jsonl    merge=union

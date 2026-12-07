@@ -1,0 +1,5 @@
+{"ts": "2026-01-20T10:00:00+00:00", "run_id": "PROJ-126-20260120-example", "author": "example", "event": "hit", "fact": "fresh-session-login-fails", "agent": "sub", "tool": "Read", "uuid": "8584c6ab-bfd4-4e5d-8925-42af0c71c154"}
+{"ts": "2026-02-03T10:00:00+00:00", "run_id": "PROJ-127-20260203-example", "author": "example", "event": "hit", "fact": "fresh-session-login-fails", "agent": "sub", "tool": "Read", "uuid": "2f62a69c-66f0-4dee-a9bc-f871b4584a05"}
+{"ts": "2026-01-20T11:00:00+00:00", "run_id": "PROJ-126-20260120-example", "author": "example", "event": "hit", "fact": "overlay-intercepts-pointer", "agent": "sub", "tool": "Read", "uuid": "ddd267c1-a25f-41d5-8774-668e3fe4af2b"}
+{"ts": "2026-03-09T11:00:00+00:00", "run_id": "PROJ-130-20260309-example", "author": "example", "event": "hit", "fact": "overlay-intercepts-pointer", "agent": "sub", "tool": "Read", "uuid": "94ca93d1-9bf2-4916-9b00-1b28c9651049"}
+{"ts": "2026-02-03T12:00:00+00:00", "run_id": "PROJ-127-20260203-example", "author": "example", "event": "hit", "fact": "zero-rows-need-positive-control", "agent": "sub", "tool": "Read", "uuid": "63a303d0-9451-4346-a887-c8b65d0340f1"}

@@ -1,0 +1,49 @@
+# Two jobs, run on every push:
+#   lint      - schema lint over facts and rows, then a full reindex
+#   add-only  - the CI half of the publish.sh stage rules (SCHEMA.md)
+name: kb-check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      # Every script refuses to run unless the repo's top-level folder is
+      # called ai-qa-agents-kb (a guard against running on the wrong repo), so
+      # the checkout is placed under that name whatever the repo is called.
+      - uses: actions/checkout@v4
+        with:
+          path: ai-qa-agents-kb
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lint facts and rows
+        working-directory: ai-qa-agents-kb
+        run: python3 bin/lint.py --all
+      - name: Reindex
+        working-directory: ai-qa-agents-kb
+        run: python3 bin/reindex.py
+
+  add-only:
+    runs-on: ubuntu-latest
+    # A push that creates a branch has no "before" commit; check-append.sh
+    # skips an all-zero sha, and pull requests use the PR's base instead.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ai-qa-agents-kb
+          fetch-depth: 0
+      - name: Check facts stay add-only and row files append-only
+        working-directory: ai-qa-agents-kb
+        env:
+          BEFORE: ${{ github.event.before || github.event.pull_request.base.sha }}
+          AFTER: ${{ github.sha }}
+        run: |
+          git diff --name-status "$BEFORE" "$AFTER" || true
+          bash bin/check-append.sh "$BEFORE" "$AFTER"

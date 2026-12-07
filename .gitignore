@@ -1,0 +1,16 @@
+# generated - never committed
+index/
+promotions/pending.md
+.audit-cache/
+
+# per-run state written by bin/sync.sh
+.current-run
+
+# local tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# macOS Finder artefacts
+.DS_Store
